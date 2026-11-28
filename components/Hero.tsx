@@ -1,234 +1,316 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { motion } from 'motion/react';
-import { ArrowRight, Download, Mail, Github, Linkedin } from 'lucide-react';
-import HeroPaintSplash from './HeroPaintSplash';
-import DeveloperPortrait from './DeveloperPortrait';
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Pause, Play, Sparkles, Code, Quote, FileDown, Mail, Github, Linkedin } from "lucide-react";
+import Navbar from "./Navbar";
+import ThreeScene from "./ThreeScene";
+import Card3D from "./Card3D";
+import LiveTerminal from "./LiveTerminal";
+import LiveClock from "./LiveClock";
 
 export default function Hero() {
-  const [photoSrc] = useState<string>('/images/fathima-risna.png');
+  const words = ["DESIGN", "DEVELOP", "LAUNCH"];
+  const [currentWordIndex, setCurrentWordIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [rightPanelMode, setRightPanelMode] = useState<"terminal" | "review">("terminal");
+
+  // Mouse Parallax coordinates for 3D depth
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      const { innerWidth, innerHeight } = window;
+      const x = (e.clientX / innerWidth - 0.5) * 2;
+      const y = (e.clientY / innerHeight - 0.5) * 2;
+      setMousePos({ x, y });
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
+  // Cycle headline words
+  useEffect(() => {
+    if (isPaused) return;
+    const interval = setInterval(() => {
+      setCurrentWordIndex((prev) => (prev + 1) % words.length);
+    }, 2800);
+    return () => clearInterval(interval);
+  }, [isPaused, words.length]);
+
+  // Rotating roles for status badge
+  const roles = [
+    "Open to Software Development & Full Stack Roles",
+    "Open to Software Engineering Internship Opportunities",
+    "Full-Stack Web Engineering (React 19, Next.js, Node.js)",
+    "AI-Powered Solutions & Cross-Platform Mobile Apps",
+  ];
+  const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
+
+  useEffect(() => {
+    const roleInterval = setInterval(() => {
+      setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
+    }, 3500);
+    return () => clearInterval(roleInterval);
+  }, [roles.length]);
+
+  const currentWord = words[currentWordIndex];
 
   return (
-    <section className="relative min-h-[92vh] flex items-center justify-center pt-28 pb-16 px-6 lg:px-12 overflow-hidden bg-transparent text-slate-900 dark:text-white transition-colors duration-300">
-      {/* Subtle Black Shield ensuring the left side behind the text is mostly solid black in dark mode, and soft white in light mode */}
-      <div className="absolute inset-y-0 left-0 w-full lg:w-3/5 bg-gradient-to-r from-slate-50 via-slate-50/95 to-transparent dark:from-[#030712] dark:via-[#030712]/95 dark:to-transparent pointer-events-none -z-10 transition-colors duration-300" />
-      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-10 lg:gap-8 items-center relative z-10">
-        {/* Left Column: Information & Actions */}
-        <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="lg:col-span-7 flex flex-col justify-center"
+    <section className="relative w-full min-h-[100svh] lg:min-h-[760px] lg:h-[100svh] lg:max-h-[920px] bg-white overflow-hidden flex flex-col">
+      {/* Desktop Split Background */}
+      <div className="hidden lg:block absolute inset-0 pointer-events-none">
+        <div className="absolute inset-y-0 left-0 w-1/2 hero-navy-gradient"></div>
+        <div className="absolute inset-y-0 right-0 w-1/2 bg-white"></div>
+      </div>
+
+      {/* Interactive 3D Three.js Ambient Scene */}
+      <ThreeScene />
+
+      {/* Center Editorial Portrait Cutout - RAISED & ENLARGED */}
+      <div className="hidden lg:flex absolute inset-0 items-end justify-center pointer-events-none z-10">
+        <div
+          className="relative w-[min(38vw,500px)] h-[88%] max-h-[720px] xl:w-[520px] xl:h-[89%] xl:max-h-[740px] transition-transform duration-200 ease-out"
+          style={{
+            transform: `translate3d(${mousePos.x * 10}px, ${mousePos.y * 6}px, 0) rotateY(${mousePos.x * 2}deg) rotateX(${-mousePos.y * 2}deg)`,
+            transformStyle: "preserve-3d",
+          }}
         >
-          {/* Status Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: -15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15, duration: 0.6 }}
-            className="mb-6 w-fit"
-          >
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-teal-50/90 dark:bg-[#08131e]/90 border border-teal-500/40 text-xs sm:text-sm text-teal-800 dark:text-teal-300 backdrop-blur-md shadow-sm dark:shadow-[0_0_20px_rgba(20,184,166,0.18)]">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-              </span>
-              <span className="font-medium tracking-wide">
-                Open to Software Development & Full Stack Roles
-              </span>
-            </div>
-          </motion.div>
-
-          {/* Greeting */}
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25, duration: 0.6 }}
-            className="text-slate-600 dark:text-slate-400 font-medium text-base sm:text-lg tracking-wide mb-1"
-          >
-            Hello, I'm
-          </motion.p>
-
-          {/* Name Heading */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35, duration: 0.7 }}
-            className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-2.5"
-          >
-            <span className="bg-gradient-to-r from-[#0284c7] via-[#0ea5e9] to-[#06b6d4] dark:from-[#38bdf8] dark:via-[#67e8f9] dark:to-[#0ea5e9] bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(56,189,248,0.25)]">
-              Fathima Risna
-            </span>
-          </motion.h1>
-
-          {/* Role / Title */}
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.45, duration: 0.7 }}
-            className="text-xl sm:text-2xl lg:text-3xl font-semibold text-sky-600 dark:text-[#38bdf8] tracking-tight mb-2"
-          >
-            Software Engineer & Full Stack Developer
-          </motion.h2>
-
-          {/* Academic / Affiliation */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.55, duration: 0.7 }}
-            className="text-slate-600 dark:text-slate-400 text-sm sm:text-base font-normal mb-5"
-          >
-            Computer Science Undergraduate at Uva Wellassa University of Sri Lanka
-          </motion.p>
-
-          {/* Description */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.65, duration: 0.7 }}
-            className="text-slate-700 dark:text-slate-300/85 text-sm sm:text-base lg:text-lg leading-relaxed max-w-xl mb-8 font-light"
-          >
-            Passionate about building reliable web applications and crafting intuitive digital experiences through modern full-stack architectures and disciplined engineering methodologies.
-          </motion.p>
-
-          {/* Action Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.75, duration: 0.7 }}
-            className="flex flex-wrap items-center gap-3.5 mb-9"
-          >
-            {/* Primary Explore Projects Button */}
-            <motion.a
-              href="#projects"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#00d2ff] via-[#0ea5e9] to-[#0284c7] hover:from-[#38bdf8] hover:to-[#0369a1] text-[#040812] font-bold text-sm sm:text-base flex items-center gap-2 shadow-[0_0_25px_rgba(0,210,255,0.4)] hover:shadow-[0_0_35px_rgba(0,210,255,0.6)] transition-all group"
-            >
-              Explore Projects
-              <ArrowRight className="w-4 h-4 ml-0.5 transition-transform group-hover:translate-x-1" />
-            </motion.a>
-
-            {/* Download CV Button */}
-            <motion.a
-              href="/cv.pdf"
-              download
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="px-5 py-3.5 rounded-xl bg-white dark:bg-[#09121d]/90 hover:bg-slate-100 dark:hover:bg-[#111e30] text-slate-800 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white border border-slate-300 dark:border-slate-800 hover:border-cyan-500/50 font-semibold text-sm sm:text-base flex items-center gap-2.5 transition-all shadow-sm dark:shadow-md backdrop-blur-md"
-            >
-              <Download className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
-              Download CV
-            </motion.a>
-
-            {/* Contact Me Button */}
-            <motion.a
-              href="#contact"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="px-5 py-3.5 rounded-xl bg-white dark:bg-[#09121d]/90 hover:bg-slate-100 dark:hover:bg-[#111e30] text-slate-800 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white border border-slate-300 dark:border-slate-800 hover:border-cyan-500/50 font-semibold text-sm sm:text-base flex items-center gap-2.5 transition-all shadow-sm dark:shadow-md backdrop-blur-md"
-            >
-              <Mail className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
-              Contact Me
-            </motion.a>
-          </motion.div>
-
-          {/* Connect Links Row */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.85, duration: 0.6 }}
-            className="flex items-center gap-3 pt-2"
-          >
-            <span className="text-[11px] font-bold tracking-widest text-slate-500 uppercase mr-1">
-              CONNECT:
-            </span>
-
-            {/* GitHub Tile */}
-            <motion.a
-              href="https://github.com/risna-kf"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.08, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-              aria-label="GitHub"
-              className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#161821] hover:bg-[#202430] border border-white/10 hover:border-white/25 flex items-center justify-center transition-all shadow-md group cursor-pointer"
-            >
-              <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="10" fill="white" />
-                <path
-                  d="M12 4.5c-4.14 0-7.5 3.36-7.5 7.5 0 3.32 2.15 6.13 5.14 7.13.38.07.51-.16.51-.36v-1.28c-2.09.45-2.53-1.01-2.53-1.01-.34-.87-.83-1.1-.83-1.1-.68-.47.05-.46.05-.46.75.05 1.15.77 1.15.77.67 1.15 1.76.82 2.18.63.07-.49.26-.82.48-1.01-1.67-.19-3.42-.84-3.42-3.72 0-.82.29-1.49.77-2.02-.08-.19-.33-.96.07-2 0 0 .63-.2 2.07.77.6-.17 1.25-.25 1.89-.25.64 0 1.29.08 1.89.25 1.44-.97 2.07-.77 2.07-.77.4 1.04.15 1.81.07 2 .48.53.77 1.2.77 2.02 0 2.89-1.76 3.53-3.43 3.71.27.23.51.69.51 1.39v2.07c0 .2.13.44.52.36 2.98-1 5.13-3.81 5.13-7.13 0-4.14-3.36-7.5-7.5-7.5z"
-                  fill="#161821"
-                />
-              </svg>
-            </motion.a>
-
-            {/* LinkedIn Tile */}
-            <motion.a
-              href="https://www.linkedin.com/in/fathima-risna-1040b7263/"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.08, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-              aria-label="LinkedIn"
-              className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#161821] hover:bg-[#202430] border border-white/10 hover:border-white/25 flex items-center justify-center transition-all shadow-md group cursor-pointer"
-            >
-              <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
-                <rect x="2" y="2" width="20" height="20" rx="4" fill="white" />
-                <circle cx="7" cy="8.2" r="1.3" fill="#161821" />
-                <rect x="5.7" y="10.8" width="2.6" height="7.2" fill="#161821" />
-                <path
-                  d="M12.3 10.8h-2.5v7.2h2.5v-3.8c0-1 .4-1.9 1.6-1.9 1.1 0 1.4.8 1.4 1.9v3.8h2.5v-4.3c0-2.3-1.2-3.2-2.7-3.2-1.3 0-2 .7-2.3 1.3h-.1v-1z"
-                  fill="#161821"
-                />
-              </svg>
-            </motion.a>
-
-            {/* Email Tile */}
-            <motion.a
-              href="mailto:risnakf14@gmail.com"
-              whileHover={{ scale: 1.08, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-              aria-label="Email"
-              className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#161821] hover:bg-[#202430] border border-white/10 hover:border-white/25 flex items-center justify-center transition-all shadow-md group cursor-pointer"
-            >
-              <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M3 5C1.89543 5 1 5.89543 1 7V17C1 18.1046 1.89543 19 3 19H21C22.1046 19 23 18.1046 23 17V7C23 5.89543 22.1046 5 21 5H3ZM4.2 7.5L12 13L19.8 7.5H4.2ZM21 9.3L12.6 15.1C12.24 15.35 11.76 15.35 11.4 15.1L3 9.3V17H21V9.3Z"
-                  fill="white"
-                />
-              </svg>
-            </motion.a>
-          </motion.div>
-        </motion.div>
-
-        {/* Right Column: Hero Visual with Cyan Paint Splash & Cutout Subject */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: 'easeOut' }}
-          className="lg:col-span-5 relative flex items-center justify-center min-h-[460px] lg:min-h-[580px]"
-        >
-          {/* Layer 1: Ambient Cyan Glow Backdrop */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="w-[85%] h-[85%] bg-gradient-to-tr from-cyan-500/20 via-sky-400/25 to-blue-600/15 rounded-full blur-[70px]" />
-          </div>
-
-          {/* Layer 2: Artistic Paint Brush Splash & Splatters */}
-          <div className="absolute inset-0 flex items-center justify-center scale-110 lg:scale-125 z-0">
-            <HeroPaintSplash />
-          </div>
-
-          {/* Layer 3: Subject Portrait */}
-          <div className="relative z-10 w-full flex items-end justify-center">
-            <DeveloperPortrait
-              imageSrc={photoSrc}
-              alt="Fathima Risna - Software Engineer & Full Stack Developer"
+          <div className="relative w-full h-full pointer-events-auto">
+            <Image
+              src="/images/fathima-risna-portrait.png"
+              alt="Fathima Risna portrait"
+              fill
+              priority
+              sizes="(max-width: 1280px) 38vw, 520px"
+              className="object-contain object-bottom select-none drop-shadow-2xl"
             />
           </div>
-        </motion.div>
+        </div>
+      </div>
+
+      {/* Content Container */}
+      <div className="relative z-20 mx-auto max-w-[1440px] w-full h-full px-4 sm:px-8 lg:px-12 py-4 sm:py-5 lg:py-6 flex flex-col justify-between flex-1">
+        {/* Header / Navbar */}
+        <Navbar />
+
+        {/* Mobile & Tablet Portrait Card */}
+        <div className="lg:hidden mt-5 relative w-full max-w-[540px] mx-auto aspect-[4/3] rounded-3xl overflow-hidden shadow-xl bg-gradient-to-br from-[#1E3A8A] to-[#060E20]">
+          <Image
+            src="/images/fathima-risna-portrait.png"
+            alt="Fathima Risna portrait"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 540px"
+            className="object-contain object-bottom"
+          />
+        </div>
+
+        {/* Middle Hero Content: 12-Column Grid with Center Space Left Free for Portrait */}
+        <div className="my-auto py-5 lg:py-0 grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
+          {/* Left Column: Columns 1-5 (Sharp-Edged Rectangular Hero Container - NOT CURVED EDGES) */}
+          <div className="min-w-0 lg:col-span-5 xl:col-span-5 w-full max-w-full sm:max-w-[540px] lg:max-w-[440px] xl:max-w-[480px] mx-auto lg:mx-0 rounded-none hero-mobile-navy border border-white/20 shadow-[0_20px_50px_rgba(7,17,36,0.3)] p-5 sm:p-7 lg:p-7 xl:p-8 text-white z-20 lg:-translate-x-4 xl:-translate-x-6 h-auto flex flex-col justify-between">
+            {/* Top Status Pill */}
+            <div className="inline-flex items-center gap-2 rounded-full bg-black/25 backdrop-blur-xs border border-white/20 px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold tracking-wide text-white mb-4 shadow-xs self-start">
+              <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse shrink-0"></span>
+              <span className="truncate">{roles[currentRoleIndex]}</span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <p className="text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase text-white/90">
+                Hello, I&apos;m
+              </p>
+              <button
+                type="button"
+                onClick={() => setIsPaused(!isPaused)}
+                aria-label={isPaused ? "Resume headline rotation" : "Pause headline rotation"}
+                className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-white/15 hover:bg-white/30 text-white transition-colors cursor-pointer"
+                title={isPaused ? "Play animation" : "Pause animation"}
+              >
+                {isPaused ? (
+                  <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
+                ) : (
+                  <Pause className="w-2.5 h-2.5 fill-current" />
+                )}
+              </button>
+            </div>
+
+            {/* Display Name */}
+            <h1 className="mt-2 font-display text-[clamp(2.6rem,4.4vw,4.3rem)] leading-[0.92] tracking-tight uppercase drop-shadow-sm select-none">
+              <span className="block">Fathima</span>
+              <span className="block">Risna</span>
+            </h1>
+
+            {/* Sub-headline */}
+            <p className="mt-2.5 text-sm sm:text-base xl:text-lg font-bold text-white tracking-tight">
+              Software Engineer &amp; Full Stack Developer
+            </p>
+
+            {/* Bio Description */}
+            <p className="mt-3 text-xs sm:text-[13px] xl:text-sm text-white/90 leading-relaxed font-normal">
+              Passionate about building reliable web applications and crafting intuitive digital experiences through modern full-stack architectures and disciplined engineering methodologies.
+            </p>
+
+            {/* 3 CTAs */}
+            <div className="mt-5 sm:mt-6 flex flex-col gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Link
+                  href="#work"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#09152B] hover:bg-[#09152B] hover:text-white px-5 py-2.5 text-xs font-bold tracking-[0.08em] uppercase transition-all shadow-sm hover:shadow-lg hover:-translate-y-0.5"
+                >
+                  <span>Explore Projects</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+                <a
+                  href="/Fathima_Risna_CV.pdf"
+                  download="Fathima_Risna_CV.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 bg-white/10 hover:bg-white/20 text-white px-4.5 py-2.5 text-xs font-bold tracking-[0.08em] uppercase transition-all hover:-translate-y-0.5 cursor-pointer"
+                >
+                  <FileDown className="w-3.5 h-3.5" />
+                  <span>Download CV</span>
+                </a>
+              </div>
+              <div className="flex items-center">
+                <Link
+                  href="#contact"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 bg-white/10 hover:bg-white/20 text-white px-5 py-2.5 text-xs font-bold tracking-[0.08em] uppercase transition-all hover:-translate-y-0.5"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>Contact Me</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Connect Row */}
+            <div className="mt-5 pt-4 border-t border-white/20 flex flex-wrap items-center gap-2.5 text-xs">
+              <span className="text-white/80 font-bold tracking-wider text-[11px] uppercase shrink-0">
+                Connect:
+              </span>
+              <a
+                href="https://github.com/risna-kf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/25 hover:bg-white hover:text-[#09152B] text-white transition-all font-medium text-[11px] border border-white/15"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>GitHub</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/fathima-risna-1040b7263/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/25 hover:bg-white hover:text-[#09152B] text-white transition-all font-medium text-[11px] border border-white/15"
+              >
+                <Linkedin className="w-3.5 h-3.5 text-[#10B981]" />
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href="mailto:risnakf14@gmail.com"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/25 hover:bg-white hover:text-[#09152B] text-white transition-all font-medium text-[11px] border border-white/15"
+              >
+                <Mail className="w-3.5 h-3.5" />
+                <span>Email</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column: Natural grid alignment */}
+          <div className="lg:col-span-5 lg:col-start-8 xl:col-span-4 xl:col-start-9 flex flex-col justify-between items-center lg:items-end h-full z-20">
+            {/* Common Right Boundary Container for Pixel-Perfect Right-Edge Alignment */}
+            <div className="w-full max-w-full sm:max-w-[540px] lg:max-w-[340px] xl:max-w-[360px] mx-auto lg:ml-auto lg:mr-0 flex flex-col justify-between items-center lg:items-end h-full">
+              {/* 1. Top Right Live Clock & Full-Stack Badge */}
+              <div className="flex items-center justify-between sm:justify-end flex-wrap gap-2 w-full mt-1 xl:mt-2">
+                <LiveClock />
+                <div className="inline-flex items-center gap-1 rounded-full bg-[#F6F8FC] border border-[#E2E8F0] px-2.5 py-1 text-[11px] font-semibold text-[#09152B] shadow-xs shrink-0">
+                  <Sparkles className="w-3 h-3 text-[#065F46]" />
+                  <span>Full-Stack Web &amp; AI</span>
+                </div>
+              </div>
+
+              {/* 2 & 3. Interactive Right Switcher & Terminal Container */}
+              <div className="mt-4 lg:mt-auto pt-2 lg:pt-4 flex flex-col gap-2.5 w-full relative">
+                {/* 2. Header Switcher Buttons & Client Avatar Group: Right-aligned */}
+                <div className="flex items-center justify-between sm:justify-end flex-wrap gap-2 w-full">
+                  {/* Switcher Toggle */}
+                  <div className="flex items-center rounded-full bg-[#F6F8FC] border border-[#E2E8F0] p-0.5 shadow-xs">
+                    <button
+                      type="button"
+                      onClick={() => setRightPanelMode("terminal")}
+                      className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
+                        rightPanelMode === "terminal"
+                          ? "bg-[#09152B] text-white shadow-xs"
+                          : "text-[#64748B] hover:text-[#09152B]"
+                      }`}
+                    >
+                      <Code className="w-3 h-3" />
+                      <span>Live Terminal</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRightPanelMode("review")}
+                      className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
+                        rightPanelMode === "review"
+                          ? "bg-[#09152B] text-white shadow-xs"
+                          : "text-[#64748B] hover:text-[#09152B]"
+                      }`}
+                    >
+                      <Quote className="w-3 h-3" />
+                      <span>Client Review</span>
+                    </button>
+                  </div>
+
+                  {/* Avatar Stack */}
+                  <div className="flex items-center -space-x-1 shrink-0">
+                    <div className="w-5 h-5 rounded-full bg-[#09152B] text-white text-[7px] font-bold flex items-center justify-center ring-2 ring-white shadow-xs">
+                      AC
+                    </div>
+                    <div className="w-5 h-5 rounded-full bg-[#1E3A8A] text-white text-[7px] font-bold flex items-center justify-center ring-2 ring-white shadow-xs">
+                      MR
+                    </div>
+                    <div className="w-5 h-5 rounded-full bg-[#065F46] text-white text-[7px] font-bold flex items-center justify-center ring-2 ring-white shadow-xs">
+                      UW
+                    </div>
+                    <div className="w-5 h-5 rounded-full bg-[#09152B] text-white text-[7px] font-bold flex items-center justify-center ring-2 ring-white shadow-xs">
+                      +4
+                    </div>
+                  </div>
+                </div>
+
+                {/* 3. Terminal Code Window Container / Review Card */}
+                <div className="w-full">
+                  {rightPanelMode === "terminal" ? (
+                    <div className="animate-fadeIn w-full">
+                      <LiveTerminal />
+                    </div>
+                  ) : (
+                    <div className="animate-fadeIn w-full">
+                      <Card3D maxTilt={8}>
+                        <div className="rounded-2xl bg-white/95 backdrop-blur-md border border-[#E2E8F0] p-4 shadow-xl text-[#09152B]">
+                          <p className="text-[11px] text-[#475569] leading-relaxed italic">
+                            &ldquo;The ACGS admissions and academic management platform streamlined our student inquiry workflows and administrative access control with exceptional precision.&rdquo;
+                          </p>
+                          <div className="mt-3 pt-2.5 border-t border-[#E2E8F0] flex items-center justify-between">
+                            <div>
+                              <p className="text-[11px] font-bold text-[#09152B]">Australian College of Grad Studies</p>
+                              <p className="text-[9px] text-[#64748B]">Higher Education Platform (ACGS)</p>
+                            </div>
+                            <span className="text-[9px] font-semibold text-[#065F46] uppercase tracking-wider">
+                              Client Review
+                            </span>
+                          </div>
+                        </div>
+                      </Card3D>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

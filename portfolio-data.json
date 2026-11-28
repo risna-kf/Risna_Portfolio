@@ -1,0 +1,273 @@
+{
+  "personal": {
+    "name": "Fathima Risna",
+    "role": "Software Engineer & Full Stack Developer",
+    "headline": "Computer Science Undergraduate at Uva Wellassa University of Sri Lanka",
+    "bio": "Passionate about building reliable web applications and crafting intuitive digital experiences through modern full-stack architectures and disciplined engineering methodologies.",
+    "location": "Sri Lanka",
+    "email": "risnakf14@gmail.com",
+    "universityEmail": "cst22071@std.uwu.ac.lk",
+    "github": "https://github.com/risna-kf",
+    "githubRepo": "https://github.com/risna-kf/Risna_Portfolio",
+    "linkedin": "https://www.linkedin.com/in/fathima-risna-1040b7263/",
+    "avatar": "/images/fathima-risna-clean.png",
+    "signature": "/images/fathima-risna-signature.png"
+  },
+  "projects": [
+    {
+      "id": "acgs-platform",
+      "title": "ACGS Platform",
+      "category": "Full-Stack Higher Education & Admissions Platform",
+      "client": "Australian College of Graduate Studies (ACGS)",
+      "description": "A comprehensive higher education and admissions management platform designed and developed for the Australian College of Graduate Studies (ACGS). Streamlines digital student inquiries, application tracking, role-based access control (RBAC), transactional notifications, and exportable PDF/CSV reporting.",
+      "tech": [
+        "React 19",
+        "Vite",
+        "Node.js",
+        "Express.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma",
+        "Neon DB"
+      ],
+      "image": "/images/acgs-platform.jpg",
+      "link": "#",
+      "linkLabel": "Admissions Portal",
+      "featured": true
+    },
+    {
+      "id": "serendip-waves",
+      "title": "Serendip Waves",
+      "category": "Full-Stack Web Application",
+      "description": "A modern, high-performance web platform featuring responsive client interfaces, modular RESTful backend services, and scalable database integration.",
+      "tech": [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Tailwind CSS",
+        "REST API"
+      ],
+      "image": "/images/serendip-waves.jpg",
+      "github": "https://lnkd.in/gbPF4eq5",
+      "link": "https://lnkd.in/p/gMcm79QP",
+      "linkLabel": "Live Demo"
+    },
+    {
+      "id": "mkb-smart",
+      "title": "MKB-Smart",
+      "category": "AI-Powered E-Commerce & Mobile Platform",
+      "client": "MKB Store",
+      "description": "A smart supermarket platform connecting AI-driven meal planning with grocery shopping. Features voice shopping, conversational recipe generation, fuzzy ingredient-to-inventory matching, Stripe checkout, and role-based management dashboards.",
+      "tech": [
+        "React Native",
+        "Expo",
+        "React",
+        "Node.js",
+        "Express",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma",
+        "Google Gemini",
+        "Stripe"
+      ],
+      "image": "/images/mkb-smart.jpg",
+      "link": "https://lnkd.in/gpZVC3Dp",
+      "linkLabel": "Full Project Demo",
+      "aiDemoLink": "https://lnkd.in/g6PBiPRb",
+      "featured": true
+    },
+    {
+      "id": "garagecore",
+      "title": "GarageCore",
+      "category": "Full-Stack Workshop & Billing SaaS",
+      "description": "An end-to-end garage management SaaS system digitizing workshop operations. Features multi-vehicle tracking, service workflow tracking (Pending → In Progress → Completed), smart invoicing, inventory monitoring, and revenue analytics dashboards.",
+      "tech": [
+        "React",
+        "Django",
+        "Python",
+        "MySQL",
+        "Tailwind CSS",
+        "Django REST Framework",
+        "Chart.js"
+      ],
+      "image": "/images/garagecore.jpg",
+      "github": "https://lnkd.in/gCUFJ_D4",
+      "link": "https://lnkd.in/p/gKc_z-Qa",
+      "linkLabel": "Live Demo"
+    },
+    {
+      "id": "playchrono",
+      "title": "PlayChrono",
+      "category": "Mobile App Development",
+      "description": "A smart sports ground scheduling mobile application simplifying facility bookings for students, captains, and administrators. Features real-time calendar availability, slot booking, conflict prevention, and role-based permissions.",
+      "tech": [
+        "React Native",
+        "Expo",
+        "NativeWind",
+        "Expo Router",
+        "Firebase",
+        "Firestore"
+      ],
+      "image": "/images/playchrono.jpg",
+      "link": "https://lnkd.in/p/gxxeWanh",
+      "linkLabel": "Live Demo"
+    },
+    {
+      "id": "developer-portfolio",
+      "title": "Personal Developer Portfolio",
+      "category": "Interactive Web Platform & UI/UX",
+      "description": "An interactive, responsive personal developer portfolio engineered with Next.js, React, and Tailwind CSS. Features modern glassmorphism, fluid motion animations, project showcases, and a refined theme system.",
+      "tech": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Motion",
+        "Lucide Icons"
+      ],
+      "image": "/images/portfolio-showcase.jpg",
+      "github": "https://github.com/risna-kf/Risna_Portfolio",
+      "link": "#",
+      "linkLabel": "Current Site"
+    }
+  ],
+  "skills": {
+    "Frontend": [
+      { "name": "React", "logo": "https://cdn.simpleicons.org/react/61DAFB" },
+      { "name": "Next.js", "logo": "https://cdn.simpleicons.org/nextdotjs/FFFFFF" },
+      { "name": "TypeScript", "logo": "https://cdn.simpleicons.org/typescript/3178C6" },
+      { "name": "JavaScript", "logo": "https://cdn.simpleicons.org/javascript/F7DF1E" },
+      { "name": "HTML5", "logo": "https://cdn.simpleicons.org/html5/E34F26" },
+      { "name": "CSS3", "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
+      { "name": "Tailwind CSS", "logo": "https://cdn.simpleicons.org/tailwindcss/06B6D4" },
+      { "name": "Bootstrap", "logo": "https://cdn.simpleicons.org/bootstrap/7952B3" },
+      { "name": "React Native", "logo": "https://cdn.simpleicons.org/react/61DAFB" }
+    ],
+    "Backend": [
+      { "name": "Node.js", "logo": "https://cdn.simpleicons.org/nodedotjs/339933" },
+      { "name": "Express.js", "logo": "https://cdn.simpleicons.org/express/FFFFFF" },
+      { "name": "Django", "logo": "https://cdn.simpleicons.org/django/092E20" },
+      { "name": "PHP", "logo": "https://cdn.simpleicons.org/php/777BB4" },
+      { "name": "Firebase", "logo": "https://cdn.simpleicons.org/firebase/FFCA28" }
+    ],
+    "Database": [
+      { "name": "PostgreSQL", "logo": "https://cdn.simpleicons.org/postgresql/4169E1" },
+      { "name": "MongoDB", "logo": "https://cdn.simpleicons.org/mongodb/47A248" },
+      { "name": "MySQL", "logo": "/images/mysql.svg" },
+      { "name": "Firestore", "logo": "https://cdn.simpleicons.org/firebase/FFCA28" }
+    ],
+    "Mobile": [
+      { "name": "React Native", "logo": "https://cdn.simpleicons.org/react/61DAFB" },
+      { "name": "Flutter", "logo": "https://cdn.simpleicons.org/flutter/02569B" },
+      { "name": "Expo", "logo": "https://cdn.simpleicons.org/expo/FFFFFF" }
+    ],
+    "AI_ML": [
+      { "name": "PyTorch", "logo": "https://cdn.simpleicons.org/pytorch/EE4C2C" },
+      { "name": "TensorFlow", "logo": "https://cdn.simpleicons.org/tensorflow/FF6F00" },
+      { "name": "Google Gemini", "logo": "https://cdn.simpleicons.org/googlegemini/8E75B2" }
+    ],
+    "Design_Tools": [
+      { "name": "Figma", "logo": "https://cdn.simpleicons.org/figma/F24E1E" },
+      { "name": "Photoshop", "logo": "/images/photoshop.webp" },
+      { "name": "Canva", "logo": "/images/canva.webp" },
+      { "name": "Git", "logo": "https://cdn.simpleicons.org/git/F05032" },
+      { "name": "GitHub", "logo": "https://cdn.simpleicons.org/github/FFFFFF" },
+      { "name": "Postman", "logo": "https://cdn.simpleicons.org/postman/FF6C37" },
+      { "name": "VS Code", "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" }
+    ]
+  },
+  "experiences": [
+    {
+      "role": "Freelance Graphic Designer",
+      "company": "Fiverr",
+      "period": "May 2023 - Present",
+      "description": [
+        "Worked with clients to design posters, social media creatives, and branding materials.",
+        "Focused on delivering visually engaging and marketing-oriented designs.",
+        "Maintained a 4.8-star rating with over 20+ completed orders."
+      ]
+    },
+    {
+      "role": "Active Member",
+      "company": "Cyber Security Hub (CSH) – Uva Wellassa University",
+      "period": "Apr 2024 - Present",
+      "description": [
+        "Actively participating in information security awareness sessions, workshops, and knowledge-sharing initiatives.",
+        "Collaborating with community peers on cyber defense fundamentals and secure computing practices.",
+        "Engaging in university-level tech events to advocate for digital safety and modern security standards."
+      ]
+    },
+    {
+      "role": "Editor in Chief",
+      "company": "UGSSA-Nintavur (Undergraduates' Social Service Association)",
+      "period": "2024 - Present",
+      "description": [
+        "Directing editorial strategy and overseeing publication materials for community outreach initiatives.",
+        "Managing content creation, creative design reviews, and official association communications.",
+        "Leading student editorial teams to produce impactful publications and social service narratives."
+      ]
+    },
+    {
+      "role": "Editor",
+      "company": "FOSS Community UWU",
+      "period": "Jul 2024 - Present",
+      "description": [
+        "Edited technical and academic content for open-source community publications.",
+        "Collaborated with student contributors on open-source awareness campaigns and workshop materials.",
+        "Created and reviewed promotional graphics and posters for FOSS tech initiatives."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science (Honours) in Computer Science and Technology",
+      "institution": "Uva Wellassa University of Sri Lanka",
+      "period": "2023 - Present",
+      "details": [
+        "Department of Computer Science and Informatics",
+        "Faculty of Applied Sciences",
+        "Focusing on Full-Stack Software Engineering, Data Structures, and AI Applications."
+      ]
+    },
+    {
+      "degree": "Diploma in Information Technology",
+      "institution": "CCS Campus, Kalmunai",
+      "period": "2023",
+      "details": [
+        "Comprehensive coursework in computer fundamentals, software development, and networking.",
+        "Practical hands-on training in database management and programming methodologies."
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "First Runner-Up – Cybersecurity Competition 2025",
+      "issuer": "Cybersecurity Hub, UWU (Supported by Google.org)",
+      "date": "2025",
+      "icon": "Trophy",
+      "image": "/images/cybersecurity-award-2025.jpg"
+    },
+    {
+      "title": "AI Fundamentals",
+      "issuer": "LEARN (Supported by Google.org & AVPN)",
+      "date": "2025",
+      "icon": "Brain",
+      "image": "/images/cert-ai-fundamentals.jpg"
+    },
+    {
+      "title": "Cloud Computing – Microsoft Azure",
+      "issuer": "SysCare IT Solutions",
+      "date": "Feb 2025",
+      "icon": "Cloud",
+      "image": "/images/cert-cloud-computing.jpg"
+    },
+    {
+      "title": "Cybersecurity & Ethical Hacking Essentials",
+      "issuer": "SysCare IT Solutions",
+      "date": "Feb 2025",
+      "icon": "ShieldCheck",
+      "image": "/images/cert-cybersecurity-webinar.jpg"
+    }
+  ]
+}

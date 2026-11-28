@@ -1,51 +1,90 @@
-'use client';
-
-import { motion, useScroll, useSpring } from 'motion/react';
-import { useRef } from 'react';
-import Navbar from '@/components/Navbar';
-import Hero from '@/components/Hero';
-import About from '@/components/About';
-import Skills from '@/components/Skills';
-import Projects from '@/components/Projects';
-import EducationSection from '@/components/EducationSection';
-import Certifications from '@/components/Certifications';
-import Contact from '@/components/Contact';
-import Footer from '@/components/Footer';
-import Background from '@/components/Background';
+import Hero from "@/components/Hero";
+import Work from "@/components/Work";
+import SkillsSection from "@/components/SkillsSection";
+import Certificates from "@/components/Certificates";
+import About from "@/components/About";
+import Services from "@/components/Services";
+import Contact from "@/components/Contact";
+import ScrollProgress from "@/components/ScrollProgress";
+import Marquee from "@/components/Marquee";
+import TechMarquee from "@/components/TechMarquee";
+import CommitTicker from "@/components/CommitTicker";
+import FloatingDock from "@/components/FloatingDock";
+import FloatingCVButton from "@/components/FloatingCVButton";
+import IntroPreloader from "@/components/IntroPreloader";
 
 export default function Home() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
-  });
-
   return (
-    <div ref={containerRef} className="relative min-h-screen selection:bg-primary/30">
-      {/* Background with floating elements and gradients */}
-      <Background />
-      
-      {/* Fixed progress bar */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-secondary to-accent z-50 origin-left"
-        style={{ scaleX }}
+    <main className="min-h-screen bg-white text-[#09152B] overflow-x-clip selection:bg-[#065F46]/20 selection:text-[#065F46] relative">
+      {/* Intro Preloader / Splash Screen Matching Portfolio Theme */}
+      <IntroPreloader />
+
+      {/* Pinned Neon Scroll Progress Indicator */}
+      <ScrollProgress />
+
+      {/* Floating Modern Action Dock at Bottom */}
+      <FloatingDock />
+
+      {/* Fixed Floating Download CV Button */}
+      <FloatingCVButton />
+
+      {/* Editorial Split Hero with Three.js 3D Mesh, Parallax & Live Terminal */}
+      <Hero />
+
+      {/* High-Impact Kinetic Moving Marquee (Ink Navy & Dark Blue Gradient) */}
+      <Marquee
+        theme="navy"
+        speed={22}
+        items={[
+          "FULL-STACK ARCHITECTURE",
+          "NEXT.JS 16 & REACT 19",
+          "AI-DRIVEN APPLICATIONS",
+          "ROBUST BACKEND & PRISMA",
+          "CROSS-PLATFORM MOBILE APPS",
+          "CYBERSECURITY ESSENTIALS",
+          "ENTERPRISE ADMISSIONS PLATFORMS",
+          "PRODUCTION-GRADE CODE",
+        ]}
       />
 
-      <Navbar />
+      {/* Continuously Gliding Technology Ticker */}
+      <TechMarquee />
 
-      <main className="relative z-10">
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <EducationSection />
-        <Certifications />
-        <Contact />
-      </main>
+      {/* Selected Works with 3D Tilt Cards, Inspect Modal & Scroll Reveal */}
+      <Work />
 
-      <Footer />
-    </div>
+      {/* Live Developer Commit Streamer */}
+      <CommitTicker />
+
+      {/* Categorized Interactive Skills & Experience Suite */}
+      <SkillsSection />
+
+      {/* Verified Certificates & Honors Showcase (Google.org, Azure, Cyber '25) */}
+      <Certificates />
+
+      {/* Subtle Moving Separator Ticker (Dark Theme) */}
+      <Marquee
+        theme="dark"
+        speed={30}
+        direction="right"
+        items={[
+          "CRAFTED WITH PRECISION",
+          "CLEAN ARCHITECTURES",
+          "SCALABLE SYSTEMS",
+          "CYBERSECURITY DISCIPLINE",
+          "AI INNOVATION",
+          "MODERN UI/UX",
+        ]}
+      />
+
+      {/* About Section with 3D Bento Collage, Live Counters & Tabs */}
+      <About />
+
+      {/* Capabilities & Dark Mode Services with 3D Bento Cards */}
+      <Services />
+
+      {/* Contact & Sub-footer ("Have an idea worth building?") */}
+      <Contact />
+    </main>
   );
 }

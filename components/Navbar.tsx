@@ -1,128 +1,144 @@
-'use client';
+"use client";
 
-import { motion, AnimatePresence } from 'motion/react';
-import { useState, useEffect } from 'react';
-import { Menu, X, Github, Linkedin } from 'lucide-react';
-import { NAV_LINKS } from '../constants';
-import { cn } from '../lib/utils';
-import ThemeToggle from './ThemeToggle';
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const navLinks = [
+    { name: "ABOUT", href: "#about", isOrangeSide: true },
+    { name: "SKILLS", href: "#skills", isOrangeSide: true },
+    { name: "PROJECTS", href: "#work", isOrangeSide: true },
+    { name: "HONORS", href: "#certifications", isOrangeSide: false },
+    { name: "SERVICES", href: "#services", isOrangeSide: false },
+    { name: "CONTACT", href: "#contact", isOrangeSide: false },
+  ];
 
   return (
-    <nav
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 py-4",
-        isScrolled
-          ? "bg-white/85 dark:bg-[#030712]/80 backdrop-blur-md border-b border-slate-200/80 dark:border-white/5 py-3 shadow-sm dark:shadow-none"
-          : "bg-white/60 dark:bg-transparent backdrop-blur-sm md:backdrop-blur-none border-b border-slate-200/40 dark:border-transparent"
-      )}
-    >
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <motion.a
+    <>
+      <header className="flex items-center justify-between gap-4 w-full">
+        {/* Brand / Logo */}
+        <Link
           href="#"
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="flex items-center group py-0.5"
+          aria-label="Fathima Risna Home"
+          className="inline-flex items-center gap-2.5 group z-30 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#065F46] lg:focus-visible:outline-white"
         >
-          {/* Transparent signature logo: crisp charcoal/black in light mode, crisp white in dark mode */}
-          <img
-            src="/images/fathima-risna-signature.png"
-            alt="Fathima Risna"
-            className="h-8 md:h-10 w-auto object-contain filter invert dark:invert-0 drop-shadow-[0_2px_10px_rgba(0,0,0,0.15)] dark:drop-shadow-[0_2px_10px_rgba(255,255,255,0.4)] transition-all duration-300 group-hover:scale-105"
-          />
-        </motion.a>
+          <div className="relative w-8 h-8 rounded-lg overflow-hidden shadow-sm ring-1 ring-black/10 lg:ring-white/25 transition-transform duration-300 group-hover:scale-105 bg-[#1E3A8A]">
+            <Image
+              src="/images/fathima-risna-portrait.png"
+              alt="Fathima Risna Logo"
+              fill
+              sizes="32px"
+              className="object-cover object-top"
+            />
+          </div>
+          <span className="text-base sm:text-lg font-bold tracking-tight text-[#09152B] lg:text-white transition-colors">
+            Fathima Risna
+          </span>
+        </Link>
 
-        {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-7">
-          {NAV_LINKS.map((link, i) => (
-            <motion.a
+        {/* Desktop Navigation */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-5 lg:gap-8"
+        >
+          {navLinks.map((link) => (
+            <Link
               key={link.name}
               href={link.href}
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
-              className="text-xs font-semibold uppercase tracking-wider text-slate-800 hover:text-cyan-600 dark:text-slate-100 dark:hover:text-cyan-400 transition-colors drop-shadow-sm"
+              className={`text-[11px] font-bold tracking-[0.16em] transition-colors rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 ${
+                link.isOrangeSide
+                  ? "text-[#09152B] lg:text-white/95 hover:text-[#065F46] lg:hover:text-[#34D399] lg:drop-shadow-xs focus-visible:outline-[#065F46] lg:focus-visible:outline-white"
+                  : "text-[#09152B] hover:text-[#065F46] focus-visible:outline-[#065F46]"
+              }`}
             >
               {link.name}
-            </motion.a>
+            </Link>
           ))}
-          <a
+        </nav>
+
+        {/* Right CTA & Mobile Toggle */}
+        <div className="flex items-center gap-3">
+          <Link
             href="#contact"
-            className="px-5 py-2 bg-slate-900 text-white dark:bg-white dark:text-black rounded-full text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-all shadow-sm"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#09152B] hover:bg-[#065F46] text-white px-5 py-2.5 text-xs font-bold tracking-[0.08em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#065F46]"
           >
-            Hire Me
-          </a>
+            <span>Let&apos;s Talk</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </Link>
 
-          {/* Industry Standard Theme Switcher with Unique Glowing Aesthetics */}
-          <ThemeToggle />
-        </div>
-
-        {/* Mobile Menu & Theme Toggle */}
-        <div className="flex md:hidden items-center gap-3">
-          <ThemeToggle />
+          {/* Mobile Menu Hamburger */}
           <button
-            className="text-slate-800 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white p-1"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle Navigation Menu"
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-black/5 hover:bg-black/10 text-[#09152B] transition-colors cursor-pointer"
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
-      </div>
+      </header>
 
-      {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden glass-dark absolute top-full left-0 right-0 overflow-hidden border-b border-slate-200/80 dark:border-white/10 shadow-xl"
-          >
-            <div className="flex flex-col p-6 gap-6">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-lg font-medium text-slate-900 hover:text-cyan-600 dark:text-white dark:hover:text-cyan-400 transition-colors"
-                >
-                  {link.name}
-                </a>
-              ))}
-              <div className="flex items-center gap-6 pt-4 border-t border-slate-200/60 dark:border-white/10">
-                <a
-                  href="https://github.com/risna-kf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white"
-                >
-                  <Github size={20} />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/fathima-risna-1040b7263/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white"
-                >
-                  <Linkedin size={20} />
-                </a>
+      {/* Mobile Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden fixed inset-0 z-50 bg-[#09152B]/95 text-white backdrop-blur-md p-6 flex flex-col justify-between overflow-y-auto animate-fadeIn">
+          <div className="flex items-center justify-between pb-6 border-b border-white/10">
+            <Link
+              href="#"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2.5"
+            >
+              <div className="relative w-8 h-8 rounded-lg overflow-hidden bg-[#065F46]">
+                <Image
+                  src="/images/fathima-risna-portrait.png"
+                  alt="Fathima Risna"
+                  fill
+                  sizes="32px"
+                  className="object-cover object-top"
+                />
               </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+              <span className="text-lg font-bold">Fathima Risna</span>
+            </Link>
+            <button
+              onClick={() => setMobileMenuOpen(false)}
+              className="p-2 rounded-full bg-white/10 text-white cursor-pointer"
+              aria-label="Close menu"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          <div className="flex flex-col gap-5 py-8">
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="font-display text-3xl uppercase tracking-wider hover:text-[#10B981] transition-colors"
+              >
+                {link.name}
+              </Link>
+            ))}
+          </div>
+
+          <div className="pt-6 border-t border-white/10 flex flex-col gap-3">
+            <Link
+              href="#contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full text-center py-3.5 rounded-full bg-[#065F46] hover:bg-[#2563EB] text-white font-bold text-xs uppercase tracking-wider transition-colors"
+            >
+              Let&apos;s Talk
+            </Link>
+            <p className="text-xs text-white/50 text-center">
+              risnakf14@gmail.com · Sri Lanka
+            </p>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
