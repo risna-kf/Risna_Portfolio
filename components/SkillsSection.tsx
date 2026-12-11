@@ -106,6 +106,19 @@ export default function SkillsSection() {
 
   const experiences: ExperienceItem[] = [
     {
+      role: "Social Media Manager & Developer",
+      company: "Merit Education Consultancy",
+      period: "Jun 2026 - Oct 2026",
+      tag: "Web Development & Digital Marketing",
+      badge: "Web, CRM & Meta Ads",
+      points: [
+        "Developed a responsive website to enhance the consultancy's digital presence and accessibility of educational services.",
+        "Built a Customer Relationship Management (CRM) system to streamline student inquiry management and lead tracking.",
+        "Designed social media content and promotional materials while maintaining consistent brand identity.",
+        "Managed Meta advertising campaigns to support lead generation, audience engagement and student outreach.",
+      ],
+    },
+    {
       role: "Freelance Graphic Designer",
       company: "Fiverr",
       period: "May 2023 - Present",

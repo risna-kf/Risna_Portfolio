@@ -49,11 +49,10 @@ export default function Navbar() {
             <Link
               key={link.name}
               href={link.href}
-              className={`text-[11px] font-bold tracking-[0.16em] transition-colors rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 ${
-                link.isOrangeSide
+              className={`text-[11px] font-bold tracking-[0.16em] transition-colors rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 ${link.isOrangeSide
                   ? "text-[#09152B] lg:text-white/95 hover:text-[#065F46] lg:hover:text-[#34D399] lg:drop-shadow-xs focus-visible:outline-[#065F46] lg:focus-visible:outline-white"
                   : "text-[#09152B] hover:text-[#065F46] focus-visible:outline-[#065F46]"
-              }`}
+                }`}
             >
               {link.name}
             </Link>
