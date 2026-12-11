@@ -2,9 +2,18 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Award, Trophy, Brain, Cloud, ShieldCheck, ExternalLink, X, CheckCircle, Sparkles, Cpu } from "lucide-react";
+import { Award, Trophy, Brain, Cloud, ShieldCheck, ExternalLink, X, CheckCircle, Sparkles, Cpu, ChevronLeft, ChevronRight } from "lucide-react";
 import Card3D from "./Card3D";
 import ScrollReveal from "./ScrollReveal";
+
+interface CertificateStage {
+  label: string;
+  title: string;
+  date: string;
+  image: string;
+  credentialCode: string;
+  description: string;
+}
 
 interface Certificate {
   id: string;
@@ -16,6 +25,7 @@ interface Certificate {
   image: string;
   description: string;
   credentialCode?: string;
+  stages?: CertificateStage[];
 }
 
 const certificates: Certificate[] = [
@@ -31,16 +41,45 @@ const certificates: Certificate[] = [
       "Awarded First Runner-Up in the university-wide cybersecurity competition supported by Google.org, demonstrating practical proficiency in vulnerability assessment, threat mitigation, and secure systems architecture.",
   },
   {
-    id: "sliit-aiml-stage-1",
-    title: "AI/ML Engineer - Stage 1",
+    id: "sliit-aiml-engineer",
+    title: "AI/ML Engineer - Stage 3",
     issuer: "SLIIT (Centre for Open and Distance Education, Faculty of Computing)",
-    date: "Nov 2026",
-    badge: "Nov 2026",
+    date: "Dec 2026",
+    badge: "Dec 2026",
     icon: "Brain",
-    image: "/images/cert-sliit-aiml-stage1.jpg",
-    credentialCode: "hlqtq90dqh",
+    image: "/images/cert-sliit-aiml-stage3.jpg",
+    credentialCode: "zh8bcsnsri",
     description:
-      "Certificate of Completion for AI/ML Engineer - Stage 1 conducted by the Centre for Open and Distance Education, Faculty of Computing, SLIIT.",
+      "Certificate of Completion for AI/ML Engineer - Stage 3 conducted by the Centre for Open and Distance Education, Faculty of Computing, SLIIT.",
+    stages: [
+      {
+        label: "Stage 3",
+        title: "AI/ML Engineer - Stage 3",
+        date: "Dec 2026",
+        image: "/images/cert-sliit-aiml-stage3.jpg",
+        credentialCode: "zh8bcsnsri",
+        description:
+          "Certificate of Completion for AI/ML Engineer - Stage 3 conducted by the Centre for Open and Distance Education, Faculty of Computing, SLIIT.",
+      },
+      {
+        label: "Stage 2",
+        title: "AI/ML Engineer - Stage 2",
+        date: "Dec 2026",
+        image: "/images/cert-sliit-aiml-stage2.jpg",
+        credentialCode: "n3mrop9ipt",
+        description:
+          "Certificate of Completion for AI/ML Engineer - Stage 2 conducted by the Centre for Open and Distance Education, Faculty of Computing, SLIIT.",
+      },
+      {
+        label: "Stage 1",
+        title: "AI/ML Engineer - Stage 1",
+        date: "Nov 2026",
+        image: "/images/cert-sliit-aiml-stage1.jpg",
+        credentialCode: "hlqtq90dqh",
+        description:
+          "Certificate of Completion for AI/ML Engineer - Stage 1 conducted by the Centre for Open and Distance Education, Faculty of Computing, SLIIT.",
+      },
+    ],
   },
   {
     id: "ai-fundamentals",
@@ -115,6 +154,24 @@ const certificates: Certificate[] = [
 
 export default function Certificates() {
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
+  const [activeStageIdx, setActiveStageIdx] = useState<Record<string, number>>({});
+
+  const getStageIndex = (cert: Certificate) => activeStageIdx[cert.id] ?? 0;
+
+  const stepStage = (
+    e: React.MouseEvent,
+    cert: Certificate,
+    delta: number
+  ) => {
+    e.stopPropagation();
+    const total = cert.stages?.length ?? 0;
+    if (total <= 1) return;
+    setActiveStageIdx((prev) => {
+      const current = prev[cert.id] ?? 0;
+      const next = (current + delta + total) % total;
+      return { ...prev, [cert.id]: next };
+    });
+  };
 
   const getIcon = (type: Certificate["icon"]) => {
     switch (type) {
@@ -154,7 +211,15 @@ export default function Certificates() {
 
         {/* Certificate Cards Grid with 3D Tilt */}
         <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {certificates.map((cert, idx) => (
+          {certificates.map((cert, idx) => {
+            const stageIdx = getStageIndex(cert);
+            const activeStage = cert.stages?.[stageIdx];
+            const displayTitle = activeStage ? activeStage.title : cert.title;
+            const displayBadge = activeStage ? activeStage.date : cert.badge;
+            const displayImage = activeStage ? activeStage.image : cert.image;
+            const hasStages = (cert.stages?.length ?? 0) > 1;
+
+            return (
             <ScrollReveal key={cert.id} delay={idx * 80} direction="up" className="h-full">
               <Card3D maxTilt={7} className="h-full">
                 <div
@@ -168,13 +233,13 @@ export default function Certificates() {
                         {getIcon(cert.icon)}
                       </div>
                       <span className="text-[11px] font-bold text-[#8A8A8A] bg-[#F6F8FC] border border-[#E2E8F0] px-3 py-1 rounded-full uppercase tracking-wider">
-                        {cert.badge}
+                        {displayBadge}
                       </span>
                     </div>
 
                     {/* Title */}
                     <h3 className="mt-5 text-base sm:text-lg font-bold text-[#09152B] group-hover:text-[#065F46] transition-colors leading-snug">
-                      {cert.title}
+                      {displayTitle}
                     </h3>
 
                     {/* Issuer */}
@@ -185,8 +250,8 @@ export default function Certificates() {
                     {/* Thumbnail Preview */}
                     <div className="mt-5 relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-100 border border-[#E2E8F0]">
                       <Image
-                        src={cert.image}
-                        alt={cert.title}
+                        src={displayImage}
+                        alt={displayTitle}
                         fill
                         sizes="(max-width: 768px) 100vw, 25vw"
                         className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
@@ -197,6 +262,29 @@ export default function Certificates() {
                           <span>Expand</span>
                         </span>
                       </div>
+                      {hasStages && cert.stages && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={(e) => stepStage(e, cert, -1)}
+                            aria-label="Previous stage certificate"
+                            className="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-[#09152B]/80 hover:bg-[#065F46] text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
+                          >
+                            <ChevronLeft className="w-4 h-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => stepStage(e, cert, 1)}
+                            aria-label="Next stage certificate"
+                            className="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-[#09152B]/80 hover:bg-[#065F46] text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
+                          >
+                            <ChevronRight className="w-4 h-4" />
+                          </button>
+                          <span className="absolute bottom-2 right-2 z-10 rounded-full bg-[#09152B]/85 text-white px-2.5 py-0.5 text-[10px] font-bold tracking-wider">
+                            {stageIdx + 1} / {cert.stages.length}
+                          </span>
+                        </>
+                      )}
                     </div>
                   </div>
 
@@ -214,12 +302,27 @@ export default function Certificates() {
                 </div>
               </Card3D>
             </ScrollReveal>
-          ))}
+            );
+          })}
         </div>
       </div>
 
       {/* Certificate Enlarged Lightbox Modal */}
-      {selectedCert && (
+      {selectedCert && (() => {
+        const modalStageIdx = getStageIndex(selectedCert);
+        const modalStage = selectedCert.stages?.[modalStageIdx];
+        const modalTitle = modalStage ? modalStage.title : selectedCert.title;
+        const modalDate = modalStage ? modalStage.date : selectedCert.date;
+        const modalImage = modalStage ? modalStage.image : selectedCert.image;
+        const modalCode = modalStage
+          ? modalStage.credentialCode
+          : selectedCert.credentialCode;
+        const modalDescription = modalStage
+          ? modalStage.description
+          : selectedCert.description;
+        const hasStages = (selectedCert.stages?.length ?? 0) > 1;
+
+        return (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md animate-fadeIn"
           onClick={() => setSelectedCert(null)}
@@ -241,23 +344,67 @@ export default function Certificates() {
             {/* Certificate High-Res Image View */}
             <div className="relative aspect-[16/11] w-full rounded-2xl overflow-hidden bg-slate-100 border border-[#E6E1DB] shadow-inner">
               <Image
-                src={selectedCert.image}
-                alt={selectedCert.title}
+                src={modalImage}
+                alt={modalTitle}
                 fill
                 className="object-contain object-center"
               />
+              {hasStages && selectedCert.stages && (
+                <>
+                  <button
+                    type="button"
+                    onClick={(e) => stepStage(e, selectedCert, -1)}
+                    aria-label="Previous stage certificate"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-[#09152B]/85 hover:bg-[#065F46] text-white flex items-center justify-center shadow-lg transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => stepStage(e, selectedCert, 1)}
+                    aria-label="Next stage certificate"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-[#09152B]/85 hover:bg-[#065F46] text-white flex items-center justify-center shadow-lg transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </>
+              )}
             </div>
+
+            {hasStages && selectedCert.stages && (
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                {selectedCert.stages.map((stage, sIdx) => (
+                  <button
+                    key={stage.credentialCode}
+                    type="button"
+                    onClick={() =>
+                      setActiveStageIdx((prev) => ({
+                        ...prev,
+                        [selectedCert.id]: sIdx,
+                      }))
+                    }
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                      modalStageIdx === sIdx
+                        ? "bg-[#065F46] text-white shadow-xs"
+                        : "bg-[#F6F8FC] text-[#09152B] border border-[#E2E8F0] hover:border-[#065F46]"
+                    }`}
+                  >
+                    {stage.label}
+                  </button>
+                ))}
+              </div>
+            )}
 
             {/* Details */}
             <div className="mt-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#065F46]/10 text-[#065F46] px-3.5 py-1 text-xs font-bold uppercase tracking-wider">
-                  Verified Credential · {selectedCert.date}
+                  Verified Credential · {modalDate}
                 </span>
                 <div className="flex items-center gap-3">
-                  {selectedCert.credentialCode && (
+                  {modalCode && (
                     <span className="text-xs font-semibold text-[#8A8A8A] bg-[#F6F8FC] border border-[#E2E8F0] px-2.5 py-0.5 rounded-md">
-                      Code: {selectedCert.credentialCode}
+                      Code: {modalCode}
                     </span>
                   )}
                   <span className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
@@ -268,14 +415,14 @@ export default function Certificates() {
               </div>
 
               <h3 className="mt-3 text-2xl font-bold text-[#09152B]">
-                {selectedCert.title}
+                {modalTitle}
               </h3>
               <p className="mt-1 text-sm font-semibold text-[#065F46]">
                 {selectedCert.issuer}
               </p>
 
               <p className="mt-4 text-sm text-[#525252] leading-relaxed">
-                {selectedCert.description}
+                {modalDescription}
               </p>
 
               <div className="mt-6 pt-4 border-t border-[#F0ECE7] flex items-center justify-between">
@@ -293,7 +440,8 @@ export default function Certificates() {
             </div>
           </div>
         </div>
-      )}
+        );
+      })()}
     </section>
   );
 }
